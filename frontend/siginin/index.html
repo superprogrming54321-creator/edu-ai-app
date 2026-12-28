@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- خط Cairo من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- خلفية النجوم والشهب المتساقطة -->
+    <div class="stars-container" id="stars-container">
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+    </div>
+
+    <!-- كارت نموذج التسجيل الزجاجي -->
+    <main class="login-card" id="signup-card">
+        <h2 class="form-title">إنشاء حساب جديد</h2>
+        <p class="subtitle">مرحباً بك! أدخل بياناتك للانضمام إلينا</p>
+
+        <!-- النموذج الرئيسي -->
+        <form id="signup-form">
+            
+            <!-- 1. حقل الاسم الكامل -->
+            <div class="input-group">
+                <input type="text" id="username-input" class="form-control" name="User_name" required placeholder=" ">
+                <label for="username-input" class="input-label">الاسم الكامل</label>
+            </div>
+
+            <!-- 2. حقل البريد الإلكتروني -->
+            <div class="input-group">
+                <input type="email" id="email-input" class="form-control" name="email" required placeholder=" " dir="ltr">
+                <label for="email-input" class="input-label">البريد الإلكتروني</label>
+            </div>
+
+            <!-- 3. حقل رقم الهاتف -->
+            <div class="input-group">
+                <input type="tel" id="phone-input" class="form-control" name="phone" required placeholder=" " dir="ltr">
+                <label for="phone-input" class="input-label">رقم الهاتف</label>
+            </div>
+
+            <!-- 4. حقل العمر -->
+            <div class="input-group">
+                <input type="number" id="age-input" class="form-control" name="age" required placeholder=" ">
+                <label for="age-input" class="input-label">العمر</label>
+            </div>
+
+            <!-- 5. حقل الشخصية / الوظيفة -->
+            <div class="input-group">
+                <input type="text" id="personality-input" class="form-control" name="personality" required placeholder=" ">
+                <label for="personality-input" class="input-label">الشخصية / التخصص</label>
+            </div>
+
+            <!-- 6. حقل كلمة السر -->
+            <div class="input-group">
+                <input type="password" id="password-input" class="form-control" name="password" required placeholder=" ">
+                <label for="password-input" class="input-label">كلمة السر</label>
+            </div>
+
+            <!-- زر التسجيل -->
+            <button type="submit" id="submit-btn" class="submit-btn">إنشاء الحساب</button>
+        </form>
+
+        <!-- رابط العودة إلى تسجيل الدخول -->
+        <div class="login-redirect">
+            <span>لديك حساب بالفعل؟</span>
+            <a href="../login/index.html" class="login-link">تسجيل الدخول</a>
+        </div>
+    </main>
+
+    <!-- ربط ملف الجافا سكريبت الخاص بالتسجيل -->
+    <script src="script.js"></script>
+</body>
+</html>

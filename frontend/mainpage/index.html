@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الرئيسية | لوحة التحكم</title>
+    <!-- استدعاء خط Cairo الثابت -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+
+    <!-- أنيميشن النجوم والخلفية المتطابقة -->
+    <div class="stars-container">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <!-- الكارت الرئيسي بنفس تصميم الـ Login Card -->
+    <div class="login-card main-dashboard-card">
+        
+        <!-- شريط التنقل العلوي داخل الكارت أو كروابط سريعة متناسقة -->
+        <h1 class="form-title">لوحة التحكم الرئيسية</h1>
+        <p class="subtitle">اختر القسم الذي تريد الانتقال إليه أو تواصل معنا</p>
+
+        <!-- روابط التنقل بتصميم متناسق مع الكارت الزجاجي -->
+        <div class="nav-links-grid">
+            <a href="index.html" class="nav-btn active-nav">الرئيسية</a>
+            <a href="../userpage/index.html" class="nav-btn">حسابي (My Account)</a>
+            <a href="../ai/index.html" class="nav-btn">الذكاء الاصطناعي (AI)</a>
+            <a href="../the summry/index.html" class="nav-btn">الدروس الأساسية</a>
+        </div>
+
+        <!-- صندوق إرسال الملاحظات أو الأسئلة للإدارة (Feedback Form) -->
+        <div class="feedback-section">
+            <h2 class="section-heading">تواصل مع الإدارة</h2>
+            <p class="section-sub">هل لديك استفسار أو مشكلة؟ أرسل لنا رسالتك وسنرد عليك قريباً.</p>
+            
+            <form id="feedback-form">
+                <div class="input-group">
+                    <textarea class="form-control" id="feedback-message" placeholder=" " rows="4" required></textarea>
+                    <label class="input-label" for="feedback-message">اكتب رسالتك أو ملاحظتك هنا...</label>
+                </div>
+                <button type="submit" class="submit-btn">إرسال للإدارة</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

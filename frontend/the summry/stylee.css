@@ -1,0 +1,265 @@
+/* ==========================================
+1. الإعدادات العامة والمتغيرات (Reset & Variables)
+   ========================================== */
+:root {
+    --primary-color: #6c5ce7;
+    --primary-gradient: linear-gradient(135deg, #a29bfe, #6c5ce7);
+    --bg-color: #0f0c20;
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --text-color: #ffffff;
+    --text-muted: #b2bec3;
+    --shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 50%, #1a1636 0%, #0f0c20 100%);
+    overflow-x: hidden;
+    color: var(--text-color);
+    position: relative;
+    padding: 20px 0;
+}
+
+/* ==========================================
+2. أنيميشن الخلفية (Stars & Meteor Effect)
+   ========================================== */
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 2px;
+    background: linear-gradient(-45deg, #5f27cd, rgba(0, 0, 255, 0));
+    filter: drop-shadow(0 0 6px #6c5ce7);
+    animation: tail 3s ease-in-out infinite, falling 3s ease-in-out infinite;
+    opacity: 0;
+}
+
+.star:nth-child(1) { top: 0%; left: 80%; animation-delay: 0s; }
+.star:nth-child(2) { top: 10%; left: 40%; animation-delay: 1.2s; }
+.star:nth-child(3) { top: 25%; left: 90%; animation-delay: 0.8s; }
+.star:nth-child(4) { top: 50%; left: 70%; animation-delay: 2.1s; }
+.star:nth-child(5) { top: 0%; left: 20%; animation-delay: 1.5s; }
+.star:nth-child(6) { top: 35%; left: 50%; animation-delay: 2.7s; }
+.star:nth-child(7) { top: 60%; left: 30%; animation-delay: 0.4s; }
+.star:nth-child(8) { top: 15%; left: 60%; animation-delay: 1.9s; }
+
+@keyframes tail {
+    0% { width: 0; opacity: 1; }
+    30% { width: 100px; opacity: 1; }
+    100% { width: 0; opacity: 0; }
+}
+
+@keyframes falling {
+    0% { transform: translateX(0) translateY(0) rotate(-45deg); }
+    100% { transform: translateX(-500px) translateY(500px) rotate(-45deg); }
+}
+
+/* ==========================================
+3. الكارت الزجاجي الرئيسي (Main Card)
+   ========================================== */
+.login-card.main-dashboard-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 560px;
+    padding: 35px 30px;
+    margin: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.form-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+/* ==========================================
+4. روابط التنقل (Nav Grid)
+   ========================================== */
+.nav-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+.nav-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.nav-btn:hover {
+    background: rgba(108, 92, 231, 0.2);
+    border-color: #6c5ce7;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+}
+
+.nav-btn.active-nav {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+}
+
+/* ==========================================
+5. قسم ملخصات الأدمن (Summaries Section)
+   ========================================== */
+.feedback-section {
+    text-align: right;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 24px;
+    margin-top: 16px;
+}
+
+.section-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 4px;
+}
+
+.section-sub {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.summaries-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.summary-item:hover {
+    border-color: #6c5ce7;
+    background: rgba(108, 92, 231, 0.12);
+    transform: translateY(-2px);
+}
+
+.summary-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.summary-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.admin-badge {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--primary-gradient);
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.open-btn {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: var(--primary-gradient);
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: var(--transition);
+    box-shadow: 0 6px 16px rgba(108, 92, 231, 0.3);
+}
+
+.open-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(108, 92, 231, 0.45);
+}
+
+/* ==========================================
+6. التوافق مع الشاشات الصغيرة (Responsive)
+   ========================================== */
+@media (max-width: 480px) {
+    .login-card.main-dashboard-card {
+        padding: 25px 20px;
+        margin: 10px;
+    }
+
+    .form-title {
+        font-size: 1.45rem;
+    }
+
+    .nav-links-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .open-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

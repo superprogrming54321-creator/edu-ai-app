@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - ملفاتي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- خلفية النجوم والشهب المتحركة -->
+    <div class="stars-container">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <!-- 1. شريط التنقل العلوي الزجاجي (Navbar) -->
+    <nav class="glass-navbar">
+        <div class="nav-logo">سحابة الملفات</div>
+        <div class="nav-user">
+            <a href="../mainpage/index.html" class="home-nav-btn">الرئيسية</a>
+            <span class="user-badge">👤 <strong id="username-display">اسم المستخدم</strong></span>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="dashboard-container">
+        
+        <!-- 2. كارت مربع رفع الملفات -->
+        <section class="glass-card">
+            <h2 class="section-title">رفع ملف PDF جديد</h2>
+            <p class="subtitle">قم باختيار أو سحب ملف PDF لإضافته إلى حسابك</p>
+
+            <!-- تم إضافة id="uploadForm" هنا ليتطابق مع كود الجافاسكريبت -->
+            <form id="uploadForm" action="#" method="POST" enctype="multipart/form-data">
+                <label for="pdfFile" class="upload-square">
+                    <div class="upload-icon">📄</div>
+                    <p class="upload-text">اضغط هنا لاختيار ملف PDF</p>
+                    <span class="file-hint">الحد الأقصى للحجم: 10MB (صيغة PDF فقط)</span>
+                    <input type="file" id="pdfFile" name="file" accept="application/pdf" hidden>
+                </label>
+
+                <button type="submit" class="submit-btn">رفع الملف الآن</button>
+            </form>
+        </section>
+
+        <!-- 3. كارت عرض الملفات المرفوعة -->
+        <section class="glass-card">
+            <h2 class="section-title">ملفاتي المحفوظة</h2>
+            <p class="subtitle">جميع مستندات الـ PDF المرتبطة بحسابك</p>
+
+            <div class="files-list">
+                <!-- سيتم تعبئة الملفات ديناميكياً من الباك إند هنا -->
+                <p class="subtitle" style="text-align: center;">جاري تحميل الملفات...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ملف الجافاسكريبت -->
+    <script src="script.js"></script>
+
+</body>
+</html>

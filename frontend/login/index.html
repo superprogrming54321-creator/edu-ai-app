@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="stars-container" id="stars-container">
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+    </div>
+
+    <main class="login-card" id="login-card">
+        <h2 class="form-title">تسجيل الدخول</h2>
+        <p class="subtitle">مرحباً بك مجدداً! أدخل بيانات حسابك</p>
+
+        <form id="login-form">
+            
+            <!-- حقل رقم الهاتف -->
+            <div class="input-group">
+                <input type="tel" id="phone-input" class="form-control" name="phone" required placeholder=" " dir="ltr">
+                <label for="phone-input" class="input-label">رقم الهاتف</label>
+            </div>
+
+            <!-- حقل كلمة السر -->
+            <div class="input-group">
+                <input type="password" id="password-input" class="form-control" name="password" required placeholder=" ">
+                <label for="password-input" class="input-label">كلمة السر</label>
+            </div>
+
+            <!-- زر الدخول -->
+            <button type="submit" id="submit-btn" class="submit-btn">دخول</button>
+
+            <!-- رابط إنشاء حساب جديد -->
+            <div class="register-redirect">
+                <span>ليس لديك حساب؟</span>
+                <a href="../siginin/index.html" class="register-link">إنشاء حساب جديد</a>
+            </div>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

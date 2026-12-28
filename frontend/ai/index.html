@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعد الذكي - سؤال وجواب</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- خلفية الشهب والنجوم -->
+    <div class="stars-container" aria-hidden="true">
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+    </div>
+
+    <main class="chat-shell">
+        <!-- الشريط العلوي: العنوان + مربع اسم المستخدم + التنقل -->
+        <header class="chat-header">
+            <div class="header-right">
+                <h1 class="brand-title">المساعد الذكي</h1>
+                <span class="brand-sub">سؤال وجواب</span>
+            </div>
+
+            <div class="header-left">
+                <div class="user-pill" id="user-square">
+                    <span class="user-pill-label">المستخدم:</span>
+                    <span class="user-pill-name" id="username-box">طالبنا العزيز</span>
+                </div>
+                <a href="../the summry/index.html" class="nav-btn-sm">ملخصات الأدمن</a>
+                <a href="../mainpage/index.html" class="nav-btn-sm">الرئيسية</a>
+            </div>
+        </header>
+
+        <!-- مربع المحادثة المدمج (ChatGPT Style) -->
+        <section class="chat-box" id="ai-chat-square">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message-row user-row">
+                    <div class="avatar user-avatar">أنت</div>
+                    <div class="message-bubble user-bubble">
+                        <p>ما هي أهم النقاط في ملخص الوحدة الأولى؟</p>
+                    </div>
+                </div>
+
+                <div class="message-row ai-row">
+                    <div class="avatar ai-avatar">AI</div>
+                    <div class="message-bubble ai-bubble">
+                        <p>أهم النقاط تشمل التعريفات الأساسية، القوانين الرئيسية، والأمثلة التطبيقية في الملخص.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مربع إدخال السؤال بالأسفل -->
+            <form class="chat-composer" action="#" method="post">
+                <textarea
+                    class="composer-input"
+                    id="ai-question-input"
+                    placeholder="اكتب سؤالك هنا..."
+                    rows="1"
+                ></textarea>
+                <button type="submit" class="composer-send-btn">إرسال</button>
+            </form>
+        </section>
+    </main>
+</body>
+<script src="index.js"></script>
+</html>

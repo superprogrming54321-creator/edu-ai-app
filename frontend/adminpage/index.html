@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - المنصة التعليمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- خلفية النجوم والشهب -->
+    <div class="stars-container" aria-hidden="true">
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+    </div>
+
+    <div class="admin-wrapper">
+        <!-- 1. شريط التنقل العلوي متضمناً اسم المستخدم -->
+        <nav class="admin-navbar">
+            <div class="nav-brand">
+                <span class="brand-title">لوحة تحكم الإدارة</span>
+            </div>
+            <div class="nav-user-box">
+                <span class="user-badge" id="admin-username">الأدمن: أحمد</span>
+                <a href="../mainpage/index.html" class="nav-link-btn">الرئيسية</a>
+            </div>
+        </nav>
+
+        <!-- شبكة البطاقات الرئيسية -->
+        <main class="admin-grid">
+            <!-- 2. بطاقة عرض الحسابات والحظر / إلغاء الحظر -->
+            <section class="glass-card accounts-card">
+                <div class="card-header">
+                    <h2 class="card-title">إدارة الحسابات</h2>
+                    <p class="card-subtitle">عرض الحسابات المسجلة وتفعيل الحظر أو إلغاؤه</p>
+                </div>
+
+                <div class="accounts-list" id="accounts-list">
+                    <!-- حساب نموذجي 1 -->
+                    <div class="account-item" data-user-id="1">
+                        <div class="account-info">
+                            <span class="account-name">سارة محمود</span>
+                            <span class="account-email">sara@example.com</span>
+                        </div>
+                        <div class="account-actions">
+                            <span class="status-pill active-pill">نشط</span>
+                            <button type="button" class="action-btn block-btn" onclick="toggleAccountStatus(this)">حظر</button>
+                        </div>
+                    </div>
+
+                    <!-- حساب نموذجي 2 -->
+                    <div class="account-item" data-user-id="2">
+                        <div class="account-info">
+                            <span class="account-name">عمر حسن</span>
+                            <span class="account-email">omar@example.com</span>
+                        </div>
+                        <div class="account-actions">
+                            <span class="status-pill blocked-pill">محظور</span>
+                            <button type="button" class="action-btn unblock-btn" onclick="toggleAccountStatus(this)">إلغاء الحظر</button>
+                        </div>
+                    </div>
+
+                    <!-- حساب نموذجي 3 -->
+                    <div class="account-item" data-user-id="3">
+                        <div class="account-info">
+                            <span class="account-name">منى علي</span>
+                            <span class="account-email">mona@example.com</span>
+                        </div>
+                        <div class="account-actions">
+                            <span class="status-pill active-pill">نشط</span>
+                            <button type="button" class="action-btn block-btn" onclick="toggleAccountStatus(this)">حظر</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. بطاقة رفع المستندات الرئيسية -->
+            <section class="glass-card upload-card">
+                <div class="card-header">
+                    <h2 class="card-title">رفع المستندات الرئيسية</h2>
+                    <p class="card-subtitle">رفع الملفات والمستندات الأساسية للمنصة</p>
+                </div>
+
+                <form id="main-doc-form" class="upload-form">
+                    <div class="input-group">
+                        <input type="text" id="doc-title" class="form-control" placeholder=" " required>
+                        <label for="doc-title" class="input-label">عنوان المستند الرئيسي</label>
+                    </div>
+
+                    <label for="main-doc-file" class="dropzone-box">
+                        <span class="dropzone-title">اختر ملفاً أو اسحبه هنا</span>
+                        <span class="dropzone-hint" id="selected-file-name">PDF, DOCX, PPTX</span>
+                        <input type="file" id="main-doc-file" accept=".pdf,.doc,.docx,.ppt,.pptx" hidden required>
+                    </label>
+
+                    <button type="submit" class="submit-btn">رفع المستند الرئيسي</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
